@@ -1,0 +1,365 @@
+/* ==========================================================================
+   COMPASS ABACUS — Screen Navigation, Home Screen & Animations
+   ========================================================================== */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: screenFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen[hidden] {
+  display: none !important;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Attractive Home Screen ---------- */
+.home-hero {
+  background: rgba(10, 34, 57, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(233, 196, 106, 0.42);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2.75rem 2.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(56, 184, 196, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(233, 196, 106, 0.08) 0%, transparent 35%);
+}
+
+.home-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-400);
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, var(--cream-50) 0%, var(--gold-200) 48%, var(--gold-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+.home-tagline {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--cream-100);
+  font-size: 1.05rem;
+}
+
+/* Animated Home Compass */
+.home-compass-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0.25rem 0 0.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.home-compass-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(233, 196, 106, 0.38);
+  animation: slowOrbit 28s linear infinite;
+  pointer-events: none;
+}
+
+.home-compass-rose {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+}
+
+.home-compass-needle {
+  position: absolute;
+  width: 14px;
+  height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: needleSway 5.6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.home-compass-needle .needle-north {
+  border-left-width: 7px;
+  border-right-width: 7px;
+  border-bottom-width: 66px;
+}
+
+.home-compass-needle .needle-south {
+  border-left-width: 7px;
+  border-right-width: 7px;
+  border-top-width: 66px;
+}
+
+body.no-compass-anim .home-compass-needle,
+body.no-compass-anim .home-compass-halo,
+body.reduced-motion .home-compass-needle,
+body.reduced-motion .home-compass-halo {
+  animation: none !important;
+}
+
+body.reduced-motion * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+@keyframes needleSway {
+  0%   { transform: rotate(-18deg); }
+  25%  { transform: rotate(24deg); }
+  50%  { transform: rotate(-6deg); }
+  75%  { transform: rotate(16deg); }
+  100% { transform: rotate(-18deg); }
+}
+
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Home Primary Menu Buttons */
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 440px;
+}
+
+.btn-play {
+  width: 100%;
+  padding: 0.95rem 2rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.home-menu-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.home-menu-row .btn {
+  padding: 0.65rem 0.5rem;
+  font-size: 0.86rem;
+}
+
+.home-quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.home-quick-stats strong {
+  color: var(--gold-400);
+  font-family: var(--font-display);
+}
+
+/* ---------- Header Nav Controls ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(6, 22, 38, 0.78);
+  color: var(--cream-100);
+  border: 1px solid rgba(56, 184, 196, 0.42);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.icon-pill:hover {
+  background: rgba(15, 94, 110, 0.55);
+  border-color: var(--gold-400);
+}
+
+.icon-pill[aria-pressed="true"] {
+  background: rgba(201, 154, 59, 0.22);
+  border-color: var(--gold-400);
+  color: var(--gold-200);
+}
+
+/* ---------- Sub-screen Top Bar ---------- */
+.screen-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.screen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold-200);
+}
+
+/* ---------- Instructions Cards ---------- */
+.instructions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.instruction-card {
+  background: rgba(6, 22, 38, 0.74);
+  border: 1px solid rgba(233, 196, 106, 0.28);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+}
+
+.instruction-step {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--teal-400);
+  margin-bottom: 0.35rem;
+}
+
+.instruction-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  color: var(--cream-100);
+  font-size: 1.1rem;
+}
+
+.instruction-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--teal-100);
+}
+
+/* ---------- Settings Panel ---------- */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(6, 22, 38, 0.74);
+  border: 1px solid rgba(56, 184, 196, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+}
+
+.setting-label h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--cream-100);
+}
+
+.setting-label p {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.setting-select {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(233, 196, 106, 0.45);
+  background: var(--navy-950);
+  color: var(--cream-100);
+}
+
+.toggle-switch {
+  min-width: 84px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 184, 196, 0.45);
+  background: rgba(6, 22, 38, 0.9);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.toggle-switch[aria-pressed="true"] {
+  background: var(--gold-500);
+  border-color: var(--gold-200);
+  color: var(--navy-950);
+}
+
+@media (max-width: 560px) {
+  .home-hero {
+    padding: 2rem 1.25rem;
+  }
+
+  .home-menu-row {
+    grid-template-columns: 1fr;
+  }
+}

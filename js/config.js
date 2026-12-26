@@ -9,8 +9,8 @@
   const GAME_CONFIG = Object.freeze({
     name: "COMPASS ABACUS",
     theme: "Nautical Adventure",
-    phase: 1,
-    phaseLabel: "Phase 1 · Nautical Theme",
+    phase: 4,
+    phaseLabel: "Phase 4 · Screen Navigation",
     totalLevels: 5,
     challengesPerLevel: 2,
     totalChallenges: 10,

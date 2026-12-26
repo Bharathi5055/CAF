@@ -8,124 +8,277 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/instruments.css">
+  <link rel="stylesheet" href="css/screens.css">
 </head>
-<body>
+<body data-screen="home">
   <div class="ocean-backdrop" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="brand">
       <img src="images/compass-rose.svg" alt="Compass Abacus Emblem" class="brand-emblem">
       <div>
-        <h1 class="brand-title">COMPASS ABACUS</h1>
+        <span class="brand-title">COMPASS ABACUS</span>
         <p class="brand-subtitle">A Nautical Adventure of Bearings &amp; Calculation</p>
       </div>
     </div>
-    <span class="phase-badge" id="phase-badge">Phase 1 · Foundation</span>
+
+    <div class="header-actions">
+      <button type="button" class="icon-pill" id="header-home-btn" hidden>&#8592; Home</button>
+      <button type="button" class="icon-pill" id="header-sound-btn" aria-pressed="false">
+        Sound: Off
+      </button>
+      <span class="phase-badge" id="phase-badge">Phase 4 · Navigation</span>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Hero with Live Rotating Compass Needle -->
-    <section class="hero-card" aria-labelledby="welcome-heading">
-      <div class="hero-visual">
-        <div class="compass-dial" aria-label="Interactive Nautical Compass">
-          <img src="images/compass-rose.svg" alt="Nautical Compass Rose" class="compass-hero">
-          <div class="compass-needle" id="compass-needle" aria-hidden="true">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section class="screen screen-active" id="screen-home" aria-labelledby="home-title">
+      <div class="home-hero">
+        <p class="home-eyebrow">Meridian Expedition &middot; Nautical Puzzle Adventure</p>
+        <h1 class="home-title" id="home-title">COMPASS ABACUS</h1>
+
+        <div class="home-compass-wrap" aria-label="Animated Nautical Compass">
+          <div class="home-compass-halo" aria-hidden="true"></div>
+          <img src="images/compass-rose.svg" alt="Brass Nautical Compass Rose" class="home-compass-rose">
+          <div class="home-compass-needle" aria-hidden="true">
             <span class="needle-north"></span>
             <span class="needle-south"></span>
             <span class="needle-cap"></span>
           </div>
         </div>
-        <div class="compass-readout" aria-live="polite">
-          <span id="compass-heading">000°</span>
-          <span>&middot;</span>
-          <span id="compass-cardinal">N</span>
+
+        <p class="home-tagline">
+          Chart your course across <strong>5 ocean levels</strong> and <strong>10 challenges</strong>
+          using brass compass bearings, parchment navigation charts, and a shipboard abacus.
+        </p>
+
+        <div class="home-menu" role="navigation" aria-label="Main Menu">
+          <button type="button" class="btn btn-primary btn-play" id="home-play-btn">
+            &#9654; Play Voyage
+          </button>
+          <div class="home-menu-row">
+            <button type="button" class="btn btn-secondary" id="home-instructions-btn">
+              Instructions
+            </button>
+            <button type="button" class="btn btn-secondary" id="home-settings-btn">
+              Settings
+            </button>
+            <button type="button" class="btn btn-secondary" id="home-sound-btn" aria-pressed="false">
+              Sound: Off
+            </button>
+          </div>
         </div>
-        <div class="compass-controls" id="compass-controls" aria-label="Compass bearing controls">
-          <!-- Populated by js/instruments.js -->
+
+        <div class="home-quick-stats" aria-label="Expedition Summary">
+          <span><strong>5</strong> Levels</span>
+          <span>&bull;</span>
+          <span><strong>10</strong> Challenges</span>
+          <span>&bull;</span>
+          <span><strong>4</strong> Instruments Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAY / VOYAGE HUB SCREEN ==================== -->
+    <section class="screen" id="screen-play" aria-labelledby="play-heading" hidden>
+      <div class="screen-topbar">
+        <h2 class="screen-title" id="play-heading">Captain's Deck &amp; Voyage Hub</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary btn-small" data-nav="instructions">Instructions</button>
+          <button type="button" class="btn btn-secondary btn-small" data-nav="settings">Settings</button>
+          <button type="button" class="btn btn-primary btn-small" data-nav="home">Back to Home</button>
         </div>
       </div>
 
-      <div class="hero-content">
-        <p class="eyebrow">Captain's Log &middot; Meridian Expedition</p>
-        <h2 id="welcome-heading">Chart the Seas with Precision</h2>
+      <article class="hero-card" aria-labelledby="welcome-heading">
+        <div class="hero-visual">
+          <div class="compass-dial" aria-label="Interactive Nautical Compass">
+            <img src="images/compass-rose.svg" alt="Nautical Compass Rose" class="compass-hero">
+            <div class="compass-needle" id="compass-needle" aria-hidden="true">
+              <span class="needle-north"></span>
+              <span class="needle-south"></span>
+              <span class="needle-cap"></span>
+            </div>
+          </div>
+          <div class="compass-readout" aria-live="polite">
+            <span id="compass-heading">000°</span>
+            <span>&middot;</span>
+            <span id="compass-cardinal">N</span>
+          </div>
+          <div class="compass-controls" id="compass-controls" aria-label="Compass bearing controls"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Active Instruments &middot; Ready to Sail</p>
+          <h2 id="welcome-heading">Plot Your Bearing &amp; Calculate</h2>
+          <p class="lead">
+            Use the brass compass, parchment navigation chart, and four-rod abacus below to prepare
+            for each level's two navigational challenges.
+          </p>
+
+          <div class="status-grid" id="project-stats" aria-label="Project overview"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="start-btn">Check Systems</button>
+            <button type="button" class="btn btn-secondary" id="toggle-audio-btn" aria-pressed="false">
+              Audio: Muted
+            </button>
+          </div>
+
+          <p class="system-message" id="system-message" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <div class="instruments-grid" aria-label="Nautical Instruments">
+        <article class="panel-card" aria-labelledby="chart-heading">
+          <div class="section-heading">
+            <h2 id="chart-heading">Navigation Chart</h2>
+            <p class="section-caption">Select a waypoint to plot its bearing</p>
+          </div>
+          <div class="chart-frame" id="chart-frame">
+            <img src="images/navigation-chart.svg" alt="Parchment nautical navigation chart with five level waypoints" class="chart-image">
+          </div>
+          <div class="chart-info" id="chart-info" role="status" aria-live="polite">
+            <strong>Waypoint 1: Harbor Bearings</strong>
+            <span class="chart-info-meta">Bearing 045° NE &middot; 2 Challenges</span>
+          </div>
+        </article>
+
+        <article class="panel-card" aria-labelledby="abacus-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="abacus-heading">Shipboard Abacus</h2>
+              <p class="section-caption">Click beads to calculate your course</p>
+            </div>
+            <div class="abacus-header-meta">
+              <img src="images/abacus-instrument.svg" alt="Brass abacus emblem" class="abacus-emblem">
+            </div>
+          </div>
+
+          <div class="abacus-frame">
+            <div class="abacus-board" id="abacus-board" aria-label="Interactive four-rod nautical abacus">
+              <div class="abacus-beam" aria-hidden="true"></div>
+            </div>
+            <div class="rod-labels" aria-hidden="true">
+              <span>Th</span>
+              <span>H</span>
+              <span>T</span>
+              <span>O</span>
+            </div>
+          </div>
+
+          <div class="abacus-footer">
+            <div class="abacus-readout" id="abacus-readout" aria-live="polite">0000</div>
+            <button type="button" class="btn btn-secondary btn-small" id="abacus-reset-btn">Reset Beads</button>
+          </div>
+        </article>
+      </div>
+
+      <article class="roadmap-card" aria-labelledby="roadmap-heading">
+        <div class="section-heading">
+          <h2 id="roadmap-heading">Voyage Overview</h2>
+          <p class="section-caption">5 Levels &middot; 10 Navigational Challenges</p>
+        </div>
+        <div class="levels-grid" id="levels-grid"></div>
+      </article>
+    </section>
+
+    <!-- ==================== INSTRUCTIONS SCREEN ==================== -->
+    <section class="screen" id="screen-instructions" aria-labelledby="instructions-heading" hidden>
+      <div class="screen-topbar">
+        <h2 class="screen-title" id="instructions-heading">Navigator's Instructions</h2>
+        <button type="button" class="btn btn-secondary btn-small" data-nav="home">&#8592; Back to Home</button>
+      </div>
+
+      <article class="panel-card">
         <p class="lead">
-          Navigate <strong>5 nautical levels</strong> and <strong>10 challenges</strong> across
-          vintage ocean maps, brass compasses, parchment navigation charts, and a working
-          shipboard abacus.
+          Welcome aboard <strong>COMPASS ABACUS</strong>. Each of the 5 voyage levels contains 2
+          challenges that combine directional compass bearings with abacus number calculation.
         </p>
 
-        <div class="status-grid" id="project-stats" aria-label="Project overview">
-          <!-- Populated dynamically by js/ui.js -->
+        <div class="instructions-grid">
+          <div class="instruction-card">
+            <span class="instruction-step">Step 1</span>
+            <h3>Read the Navigation Chart</h3>
+            <p>Select a waypoint marker (1–5) on the parchment chart to reveal the level name, target bearing, and challenge count.</p>
+          </div>
+          <div class="instruction-card">
+            <span class="instruction-step">Step 2</span>
+            <h3>Align the Compass Needle</h3>
+            <p>Use the cardinal buttons (N, NE, E, SE, S, SW, W, NW) to rotate the brass compass needle to the matching degree heading.</p>
+          </div>
+          <div class="instruction-card">
+            <span class="instruction-step">Step 3</span>
+            <h3>Calculate on the Abacus</h3>
+            <p>Slide gold <strong>heaven beads</strong> (value 5) downward and teal <strong>earth beads</strong> (value 1) upward across Thousands, Hundreds, Tens, and Ones rods.</p>
+          </div>
+          <div class="instruction-card">
+            <span class="instruction-step">Step 4</span>
+            <h3>Shortcuts &amp; Sound</h3>
+            <p>Toggle audio anytime using the Sound button. Press <strong>Escape</strong> from any screen to return to the Home menu.</p>
+          </div>
         </div>
 
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="start-btn">Check Systems</button>
-          <button type="button" class="btn btn-secondary" id="toggle-audio-btn" aria-pressed="false">
-            Audio: Muted
-          </button>
-        </div>
-
-        <p class="system-message" id="system-message" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- Navigation Chart & Abacus Instruments Deck -->
-    <section class="instruments-grid" aria-label="Nautical Instruments">
-      <article class="panel-card" aria-labelledby="chart-heading">
-        <div class="section-heading">
-          <h2 id="chart-heading">Navigation Chart</h2>
-          <p class="section-caption">Select a waypoint to plot its bearing</p>
-        </div>
-        <div class="chart-frame" id="chart-frame">
-          <img src="images/navigation-chart.svg" alt="Parchment nautical navigation chart with five level waypoints" class="chart-image">
-          <!-- Waypoint pins injected by js/instruments.js -->
-        </div>
-        <div class="chart-info" id="chart-info" role="status" aria-live="polite">
-          <strong>Waypoint 1: Harbor Bearings</strong>
-          <span class="chart-info-meta">Bearing 045° NE &middot; 2 Challenges</span>
-        </div>
-      </article>
-
-      <article class="panel-card" aria-labelledby="abacus-heading">
-        <div class="section-heading">
-          <div>
-            <h2 id="abacus-heading">Shipboard Abacus</h2>
-            <p class="section-caption">Click beads to calculate your course</p>
-          </div>
-          <div class="abacus-header-meta">
-            <img src="images/abacus-instrument.svg" alt="Brass abacus emblem" class="abacus-emblem">
-          </div>
-        </div>
-
-        <div class="abacus-frame">
-          <div class="abacus-board" id="abacus-board" aria-label="Interactive four-rod nautical abacus">
-            <div class="abacus-beam" aria-hidden="true"></div>
-            <!-- 4 interactive rods injected by js/instruments.js -->
-          </div>
-          <div class="rod-labels" aria-hidden="true">
-            <span>Th</span>
-            <span>H</span>
-            <span>T</span>
-            <span>O</span>
-          </div>
-        </div>
-
-        <div class="abacus-footer">
-          <div class="abacus-readout" id="abacus-readout" aria-live="polite">0000</div>
-          <button type="button" class="btn btn-secondary btn-small" id="abacus-reset-btn">Reset Beads</button>
+          <button type="button" class="btn btn-primary" data-nav="play">&#9654; Go to Play Deck</button>
+          <button type="button" class="btn btn-secondary" data-nav="settings">Open Settings</button>
         </div>
       </article>
     </section>
 
-    <!-- Voyage Levels Overview -->
-    <section class="roadmap-card" aria-labelledby="roadmap-heading">
-      <div class="section-heading">
-        <h2 id="roadmap-heading">Voyage Overview</h2>
-        <p class="section-caption">5 Levels &middot; 10 Navigational Challenges</p>
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section class="screen" id="screen-settings" aria-labelledby="settings-heading" hidden>
+      <div class="screen-topbar">
+        <h2 class="screen-title" id="settings-heading">Ship's Settings</h2>
+        <button type="button" class="btn btn-secondary btn-small" data-nav="home">&#8592; Back to Home</button>
       </div>
-      <div class="levels-grid" id="levels-grid">
-        <!-- Populated dynamically by js/ui.js -->
-      </div>
+
+      <article class="panel-card">
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-label">
+              <h3>Sound Effects</h3>
+              <p>Enable subtle nautical tones for button clicks, compass ticks, and abacus beads.</p>
+            </div>
+            <button type="button" class="toggle-switch" id="setting-sound-toggle" aria-pressed="false">OFF</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <h3>Home Compass Animation</h3>
+              <p>Gently sway the compass needle and orbit ring on the Home screen.</p>
+            </div>
+            <button type="button" class="toggle-switch" id="setting-compass-toggle" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <h3>Reduced Motion</h3>
+              <p>Minimize transitions and decorative animations across all screens.</p>
+            </div>
+            <button type="button" class="toggle-switch" id="setting-motion-toggle" aria-pressed="false">OFF</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <h3>Voyage Difficulty</h3>
+              <p>Preferred challenge pace for upcoming levels.</p>
+            </div>
+            <select class="setting-select" id="setting-difficulty" aria-label="Voyage Difficulty">
+              <option value="deckhand">Deckhand (Relaxed)</option>
+              <option value="navigator">Navigator (Standard)</option>
+              <option value="captain">Captain (Expert)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-nav="home">Save &amp; Return Home</button>
+          <button type="button" class="btn btn-secondary" id="setting-reset-btn">Reset Defaults</button>
+        </div>
+        <p class="system-message" id="settings-message" role="status" aria-live="polite"></p>
+      </article>
     </section>
   </main>
 
@@ -134,6 +287,8 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/navigation.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/instruments.js"></script>
   <script src="js/main.js"></script>

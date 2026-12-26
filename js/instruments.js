@@ -16,7 +16,7 @@
     return labels[index];
   }
 
-  function initCompass(config) {
+  function initCompass(config, audio) {
     const needle = document.getElementById("compass-needle");
     const headingEl = document.getElementById("compass-heading");
     const cardinalEl = document.getElementById("compass-cardinal");
@@ -28,7 +28,7 @@
 
     const buttons = [];
 
-    function setBearing(degrees) {
+    function setBearing(degrees, silent) {
       const normalized = ((degrees % 360) + 360) % 360;
       const cardinal = cardinalFromDegrees(normalized);
       needle.style.transform = `rotate(${normalized}deg)`;
@@ -38,6 +38,10 @@
       buttons.forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.degrees) === normalized);
       });
+
+      if (!silent && audio && typeof audio.playCompassTick === "function") {
+        audio.playCompassTick();
+      }
     }
 
     controlsEl.innerHTML = "";
@@ -48,12 +52,12 @@
       btn.textContent = entry.label;
       btn.dataset.degrees = String(entry.degrees);
       btn.setAttribute("aria-label", `Set compass heading to ${entry.label} (${entry.degrees} degrees)`);
-      btn.addEventListener("click", () => setBearing(entry.degrees));
+      btn.addEventListener("click", () => setBearing(entry.degrees, false));
       controlsEl.appendChild(btn);
       buttons.push(btn);
     });
 
-    setBearing(0);
+    setBearing(0, true);
     return { setBearing };
   }
 
@@ -66,7 +70,7 @@
 
     const pins = [];
 
-    function selectWaypoint(level) {
+    function selectWaypoint(level, silent) {
       pins.forEach((pin) => {
         pin.classList.toggle("active", Number(pin.dataset.levelId) === level.id);
       });
@@ -81,7 +85,7 @@
       infoEl.appendChild(meta);
 
       if (compass && typeof compass.setBearing === "function") {
-        compass.setBearing(level.bearing);
+        compass.setBearing(level.bearing, silent);
       }
     }
 
@@ -94,17 +98,17 @@
       pin.style.left = `${level.x}%`;
       pin.style.top = `${level.y}%`;
       pin.setAttribute("aria-label", `Waypoint ${level.id}: ${level.name}`);
-      pin.addEventListener("click", () => selectWaypoint(level));
+      pin.addEventListener("click", () => selectWaypoint(level, false));
       chartFrame.appendChild(pin);
       pins.push(pin);
     });
 
     if (config.levels.length > 0) {
-      selectWaypoint(config.levels[0]);
+      selectWaypoint(config.levels[0], true);
     }
   }
 
-  function initAbacus() {
+  function initAbacus(audio) {
     const board = document.getElementById("abacus-board");
     const readout = document.getElementById("abacus-readout");
     const resetBtn = document.getElementById("abacus-reset-btn");
@@ -155,6 +159,9 @@
       heavenBead.addEventListener("click", () => {
         rodsState[rodIndex].heaven = !rodsState[rodIndex].heaven;
         updateDisplay();
+        if (audio && typeof audio.playBead === "function") {
+          audio.playBead();
+        }
       });
       upper.appendChild(heavenBead);
 
@@ -171,6 +178,9 @@
           rodsState[rodIndex].earth =
             rodsState[rodIndex].earth === targetCount ? i : targetCount;
           updateDisplay();
+          if (audio && typeof audio.playBead === "function") {
+            audio.playBead();
+          }
         });
         lower.appendChild(bead);
         earthBeads.push(bead);
@@ -189,16 +199,19 @@
           rod.earth = 0;
         });
         updateDisplay();
+        if (audio && typeof audio.playClick === "function") {
+          audio.playClick();
+        }
       });
     }
 
     updateDisplay();
   }
 
-  function initAll(config) {
-    const compass = initCompass(config);
+  function initAll(config, audio) {
+    const compass = initCompass(config, audio);
     initNavigationChart(config, compass);
-    initAbacus();
+    initAbacus(audio);
   }
 
   global.CompassAbacus = global.CompassAbacus || {};
