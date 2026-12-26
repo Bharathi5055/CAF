@@ -70,36 +70,115 @@
     imageEl.classList.add("spinning");
   }
 
-  function renderLevelSelect(container, levels, completedIds, onSelectLevel) {
+  function renderStars(container, earnedCount, totalCount) {
+    if (!container) {
+      return;
+    }
+    container.innerHTML = "";
+    const total = totalCount || 3;
+    for (let i = 1; i <= total; i += 1) {
+      const star = createElement(
+        "span",
+        i <= earnedCount ? "star-icon earned" : "star-icon",
+        "★"
+      );
+      star.setAttribute("aria-hidden", "true");
+      container.appendChild(star);
+    }
+    container.setAttribute("aria-label", `${earnedCount} out of ${total} stars`);
+  }
+
+  function renderDifficultyMeter(rank, label) {
+    const row = createElement("div", "difficulty-row");
+    row.appendChild(createElement("span", "", `Difficulty: ${label}`));
+
+    const pips = createElement("div", "difficulty-pips");
+    pips.setAttribute("aria-label", `Difficulty ${rank} of 5`);
+    for (let i = 1; i <= 5; i += 1) {
+      const pipClass = i <= rank ? `diff-pip filled rank-${rank}` : "diff-pip";
+      pips.appendChild(createElement("span", pipClass));
+    }
+    row.appendChild(pips);
+    return row;
+  }
+
+  function renderLevelSelect(container, levels, progressState, onSelectLevel) {
     if (!container || !Array.isArray(levels)) {
       return;
     }
     container.innerHTML = "";
 
     levels.forEach((level) => {
-      const isDone = completedIds.has(level.id);
-      const card = createElement("article", isDone ? "level-select-card completed" : "level-select-card");
+      const entry = (progressState && progressState.levels && progressState.levels[level.id]) || {
+        unlocked: level.id === 1,
+        completed: false,
+        stars: 0,
+        bestScore: 0
+      };
+
+      const isLocked = !entry.unlocked;
+      const isDone = entry.completed;
+
+      let cardClass = "level-select-card";
+      if (isLocked) {
+        cardClass += " locked";
+      } else if (isDone) {
+        cardClass += " completed";
+      }
+      const card = createElement("article", cardClass);
 
       const top = createElement("div", "level-card-top");
       top.appendChild(createElement("span", "level-number", `Level ${level.id}`));
-      top.appendChild(
-        createElement("span", isDone ? "level-status-pill done" : "level-status-pill", isDone ? "Completed" : "Ready")
-      );
+
+      let statusText = "Unlocked";
+      let statusClass = "level-status-pill";
+      if (isLocked) {
+        statusText = "🔒 Locked";
+        statusClass += " locked";
+      } else if (isDone) {
+        statusText = "✓ Completed";
+        statusClass += " done";
+      }
+      top.appendChild(createElement("span", statusClass, statusText));
       card.appendChild(top);
 
       card.appendChild(createElement("h3", "level-title", level.name));
+      card.appendChild(renderDifficultyMeter(level.difficultyRank || level.id, level.difficulty || "Standard"));
+
+      const starsRow = createElement("div", "star-row");
+      renderStars(starsRow, entry.stars, 3);
+      card.appendChild(starsRow);
+
       card.appendChild(
-        createElement("p", "level-meta", `Bearing ${String(level.bearing).padStart(3, "0")}° ${level.cardinal} · ${level.challenges} Challenges`)
+        createElement(
+          "p",
+          "level-meta",
+          `Bearing ${String(level.bearing).padStart(3, "0")}° ${level.cardinal} · ${level.challenges} Challenges`
+        )
       );
 
-      const playBtn = createElement("button", isDone ? "btn btn-secondary btn-small" : "btn btn-primary btn-small", isDone ? "Replay Level" : "Set Sail");
-      playBtn.type = "button";
-      playBtn.addEventListener("click", () => {
-        if (typeof onSelectLevel === "function") {
-          onSelectLevel(level);
-        }
-      });
-      card.appendChild(playBtn);
+      if (isLocked) {
+        card.appendChild(
+          createElement("p", "level-lock-note", `Complete Level ${level.id - 1} to unlock`)
+        );
+        const lockedBtn = createElement("button", "btn btn-locked btn-small", "Locked");
+        lockedBtn.type = "button";
+        lockedBtn.disabled = true;
+        card.appendChild(lockedBtn);
+      } else {
+        const playBtn = createElement(
+          "button",
+          isDone ? "btn btn-secondary btn-small" : "btn btn-primary btn-small",
+          isDone ? "Replay Level" : "Set Sail"
+        );
+        playBtn.type = "button";
+        playBtn.addEventListener("click", () => {
+          if (typeof onSelectLevel === "function") {
+            onSelectLevel(level);
+          }
+        });
+        card.appendChild(playBtn);
+      }
 
       container.appendChild(card);
     });
@@ -109,6 +188,7 @@
   global.CompassAbacus.ui = {
     renderStats,
     renderLevels,
+    renderStars,
     renderLevelSelect,
     setMessage,
     pulseCompass

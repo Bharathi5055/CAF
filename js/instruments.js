@@ -16,7 +16,7 @@
     return labels[index];
   }
 
-  function initCompass(config, audio) {
+  function initCompass(config, audio, callbacks) {
     const needle = document.getElementById("compass-needle");
     const headingEl = document.getElementById("compass-heading");
     const cardinalEl = document.getElementById("compass-cardinal");
@@ -39,8 +39,13 @@
         btn.classList.toggle("active", Number(btn.dataset.degrees) === normalized);
       });
 
-      if (!silent && audio && typeof audio.playCompassTick === "function") {
-        audio.playCompassTick();
+      if (!silent) {
+        if (audio && typeof audio.playCompassTick === "function") {
+          audio.playCompassTick();
+        }
+        if (callbacks && typeof callbacks.onCompassChange === "function") {
+          callbacks.onCompassChange(normalized, cardinal);
+        }
       }
     }
 
@@ -108,7 +113,7 @@
     }
   }
 
-  function initAbacus(audio) {
+  function initAbacus(audio, callbacks) {
     const board = document.getElementById("abacus-board");
     const readout = document.getElementById("abacus-readout");
     const resetBtn = document.getElementById("abacus-reset-btn");
@@ -162,6 +167,9 @@
         if (audio && typeof audio.playBead === "function") {
           audio.playBead();
         }
+        if (callbacks && typeof callbacks.onAbacusChange === "function") {
+          callbacks.onAbacusChange(readout.textContent);
+        }
       });
       upper.appendChild(heavenBead);
 
@@ -180,6 +188,9 @@
           updateDisplay();
           if (audio && typeof audio.playBead === "function") {
             audio.playBead();
+          }
+          if (callbacks && typeof callbacks.onAbacusChange === "function") {
+            callbacks.onAbacusChange(readout.textContent);
           }
         });
         lower.appendChild(bead);
@@ -208,10 +219,10 @@
     updateDisplay();
   }
 
-  function initAll(config, audio) {
-    const compass = initCompass(config, audio);
+  function initAll(config, audio, callbacks) {
+    const compass = initCompass(config, audio, callbacks);
     initNavigationChart(config, compass);
-    initAbacus(audio);
+    initAbacus(audio, callbacks);
   }
 
   global.CompassAbacus = global.CompassAbacus || {};

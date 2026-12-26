@@ -14,19 +14,21 @@
     }
 
     const ns = global.CompassAbacus;
-    if (!ns || !ns.config || !ns.ui || !ns.audio || !ns.navigation) {
+    if (!ns || !ns.config || !ns.progress || !ns.ui || !ns.audio || !ns.navigation) {
       console.error("COMPASS ABACUS core modules failed to load.");
       return;
     }
 
-    const { config, ui, audio, navigation } = ns;
+    const { config, progress, ui, audio, navigation } = ns;
     let settings = navigation.loadSettings();
+    let progressState = progress.loadProgress(config.levels);
 
     const voyageState = {
       activeLevel: config.levels[0],
       challengeIndex: 1,
       score: 0,
-      completedLevels: new Set()
+      usedCompass: false,
+      usedAbacus: false
     };
 
     const screens = {
@@ -50,6 +52,10 @@
       homeSoundBtn: document.getElementById("home-sound-btn"),
       levelSelectGrid: document.getElementById("level-select-grid"),
       levelsProgressCaption: document.getElementById("levels-progress-caption"),
+      summaryUnlocked: document.getElementById("summary-unlocked"),
+      summaryCompleted: document.getElementById("summary-completed"),
+      summaryStars: document.getElementById("summary-stars"),
+      levelsResetProgressBtn: document.getElementById("levels-reset-progress-btn"),
       gameplayPauseBtn: document.getElementById("gameplay-pause-btn"),
       hudLevel: document.getElementById("hud-level"),
       hudChallenge: document.getElementById("hud-challenge"),
@@ -62,6 +68,7 @@
       pauseResumeBtn: document.getElementById("pause-resume-btn"),
       pauseRestartBtn: document.getElementById("pause-restart-btn"),
       victoryLevelLabel: document.getElementById("victory-level-label"),
+      victoryStars: document.getElementById("victory-stars"),
       victoryMessage: document.getElementById("victory-message"),
       victoryScore: document.getElementById("victory-score"),
       victoryChallenges: document.getElementById("victory-challenges"),
@@ -167,28 +174,53 @@
     }
 
     function renderLevelsScreen() {
+      const summary = progress.getSummary(progressState, config.levels);
       if (els.levelsProgressCaption) {
         els.levelsProgressCaption.textContent =
-          `${voyageState.completedLevels.size} of ${config.totalLevels} levels completed`;
+          summary.completed === summary.total
+            ? "All 5 voyages completed! Replay any level to improve your stars."
+            : "Complete each level to progressively unlock the next voyage.";
       }
+      if (els.summaryUnlocked) {
+        els.summaryUnlocked.textContent = `${summary.unlocked}/${summary.total}`;
+      }
+      if (els.summaryCompleted) {
+        els.summaryCompleted.textContent = `${summary.completed}/${summary.total}`;
+      }
+      if (els.summaryStars) {
+        els.summaryStars.textContent = `${summary.stars}/${summary.maxStars}`;
+      }
+
       ui.renderLevelSelect(
         els.levelSelectGrid,
         config.levels,
-        voyageState.completedLevels,
+        progressState,
         (level) => startLevel(level)
       );
     }
 
-    function renderVictoryScreen() {
+    function renderVictoryScreen(starsEarned, unlockedNext) {
       const lvl = voyageState.activeLevel;
+      const summary = progress.getSummary(progressState, config.levels);
       const nextLevel = config.levels.find((item) => item.id === lvl.id + 1);
+
       if (els.victoryLevelLabel) {
         els.victoryLevelLabel.textContent = `Level ${lvl.id} Complete: ${lvl.name}`;
       }
+      if (els.victoryStars) {
+        ui.renderStars(els.victoryStars, starsEarned, 3);
+      }
       if (els.victoryMessage) {
-        els.victoryMessage.textContent = nextLevel
-          ? `Well charted, Captain! Next up is Level ${nextLevel.id}: ${nextLevel.name}.`
-          : "All 5 levels cleared! You have mastered the entire Meridian Expedition.";
+        if (unlockedNext) {
+          els.victoryMessage.textContent =
+            `Unlocked Level ${unlockedNext.id}: ${unlockedNext.name}! Earned ${starsEarned}/3 stars.`;
+        } else if (nextLevel) {
+          els.victoryMessage.textContent =
+            `Well charted, Captain! Earned ${starsEarned}/3 stars. Ready for Level ${nextLevel.id}: ${nextLevel.name}.`;
+        } else {
+          els.victoryMessage.textContent =
+            `All 5 levels cleared (${summary.stars}/${summary.maxStars} stars)! You mastered the Meridian Expedition.`;
+        }
       }
       if (els.victoryScore) {
         els.victoryScore.textContent = String(voyageState.score);
@@ -197,7 +229,7 @@
         els.victoryChallenges.textContent = `${lvl.challenges}/${lvl.challenges}`;
       }
       if (els.victoryCompleted) {
-        els.victoryCompleted.textContent = `${voyageState.completedLevels.size}/${config.totalLevels}`;
+        els.victoryCompleted.textContent = `${summary.completed}/${summary.total}`;
       }
       if (els.victoryNextBtn) {
         els.victoryNextBtn.hidden = !nextLevel;
@@ -224,8 +256,14 @@
     });
 
     function startLevel(level) {
+      const entry = progressState.levels[level.id];
+      if (!entry || !entry.unlocked) {
+        return;
+      }
       voyageState.activeLevel = level;
       voyageState.challengeIndex = 1;
+      voyageState.usedCompass = false;
+      voyageState.usedAbacus = false;
       renderGameplayHUD();
       audio.playSail();
       router.go("gameplay");
@@ -274,10 +312,27 @@
     // Initialize shared widgets & instruments
     ui.renderStats(els.statsContainer, config);
     if (ns.instruments && typeof ns.instruments.initAll === "function") {
-      ns.instruments.initAll(config, audio);
+      ns.instruments.initAll(config, audio, {
+        onCompassChange() {
+          voyageState.usedCompass = true;
+        },
+        onAbacusChange() {
+          voyageState.usedAbacus = true;
+        }
+      });
     }
     renderLevelsScreen();
     renderGameplayHUD();
+
+    if (els.levelsResetProgressBtn) {
+      els.levelsResetProgressBtn.addEventListener("click", () => {
+        progressState = progress.resetProgress(config.levels);
+        voyageState.score = 0;
+        renderLevelsScreen();
+        renderGameplayHUD();
+        audio.playClick();
+      });
+    }
 
     // Header & Home navigation
     if (els.headerBackBtn) {
@@ -325,9 +380,26 @@
           renderGameplayHUD();
           audio.playSail();
         } else {
-          voyageState.completedLevels.add(voyageState.activeLevel.id);
+          // Award 1-3 stars based on instrument engagement during the level.
+          let starsEarned = 1;
+          if (voyageState.usedCompass) {
+            starsEarned += 1;
+          }
+          if (voyageState.usedAbacus) {
+            starsEarned += 1;
+          }
+
+          const result = progress.recordCompletion(
+            progressState,
+            config.levels,
+            voyageState.activeLevel.id,
+            starsEarned,
+            voyageState.score
+          );
+
           renderGameplayHUD();
-          renderVictoryScreen();
+          renderLevelsScreen();
+          renderVictoryScreen(starsEarned, result.unlockedNext);
           audio.playVictory();
           router.go("victory");
         }

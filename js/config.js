@@ -35,11 +35,11 @@
       { label: "NW", degrees: 315 }
     ],
     levels: [
-      { id: 1, name: "Harbor Bearings", challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 13.75, y: 69.5 },
-      { id: 2, name: "Tradewind Reckoning", challenges: 2, status: "Planned", bearing: 90, cardinal: "E", x: 32.5, y: 33.7 },
-      { id: 3, name: "Coral Drift", challenges: 2, status: "Planned", bearing: 135, cardinal: "SE", x: 54.0, y: 64.7 },
-      { id: 4, name: "Stormwatch Crossing", challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 71.25, y: 37.4 },
-      { id: 5, name: "Meridian Vault", challenges: 2, status: "Planned", bearing: 180, cardinal: "S", x: 87.25, y: 79.5 }
+      { id: 1, name: "Harbor Bearings", difficulty: "Easy", difficultyRank: 1, challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 13.75, y: 69.5 },
+      { id: 2, name: "Tradewind Reckoning", difficulty: "Moderate", difficultyRank: 2, challenges: 2, status: "Planned", bearing: 90, cardinal: "E", x: 32.5, y: 33.7 },
+      { id: 3, name: "Coral Drift", difficulty: "Challenging", difficultyRank: 3, challenges: 2, status: "Planned", bearing: 135, cardinal: "SE", x: 54.0, y: 64.7 },
+      { id: 4, name: "Stormwatch Crossing", difficulty: "Hard", difficultyRank: 4, challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 71.25, y: 37.4 },
+      { id: 5, name: "Meridian Vault", difficulty: "Expert", difficultyRank: 5, challenges: 2, status: "Planned", bearing: 180, cardinal: "S", x: 87.25, y: 79.5 }
     ]
   });
 

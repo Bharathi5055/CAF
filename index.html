@@ -141,8 +141,18 @@
       <article class="panel-card">
         <div class="section-heading">
           <h2>Charted Waters</h2>
-          <p class="section-caption" id="levels-progress-caption">0 of 5 levels completed</p>
+          <p class="section-caption" id="levels-progress-caption">Complete each level to unlock the next voyage</p>
         </div>
+
+        <div class="levels-summary-bar" aria-label="Voyage Progress Summary">
+          <div class="levels-summary-stats">
+            <span>Unlocked: <strong id="summary-unlocked">1/5</strong></span>
+            <span>Completed: <strong id="summary-completed">0/5</strong></span>
+            <span>Stars: <strong id="summary-stars">0/15</strong></span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-small" id="levels-reset-progress-btn">Reset Progress</button>
+        </div>
+
         <div class="level-select-grid" id="level-select-grid">
           <!-- Populated dynamically by js/ui.js -->
         </div>
@@ -308,6 +318,7 @@
         <img src="images/compass-rose.svg" alt="Golden Victory Compass Crest" class="victory-crest">
         <p class="eyebrow">Safe Harbor Reached</p>
         <h2 id="victory-level-label">Level 1 Complete!</h2>
+        <div class="victory-stars" id="victory-stars" aria-label="Earned stars"></div>
         <p class="lead" id="victory-message">
           Outstanding navigation, Captain! Both challenges for this leg have been charted cleanly.
         </p>
@@ -399,6 +410,7 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/progress.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/ui.js"></script>
