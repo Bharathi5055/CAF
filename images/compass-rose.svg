@@ -1,53 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Compass Rose">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Nautical Compass Rose">
   <defs>
-    <radialGradient id="dialGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1b4b6b"/>
-      <stop offset="80%" stop-color="#0c263b"/>
-      <stop offset="100%" stop-color="#071928"/>
+    <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1a8a9c" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#0d3550"/>
+      <stop offset="100%" stop-color="#061626"/>
     </radialGradient>
-    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f2d283"/>
-      <stop offset="50%" stop-color="#c89a3e"/>
-      <stop offset="100%" stop-color="#8c6320"/>
+    <linearGradient id="brassRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6df98"/>
+      <stop offset="35%" stop-color="#c99a3b"/>
+      <stop offset="70%" stop-color="#8e6520"/>
+      <stop offset="100%" stop-color="#e9c46a"/>
+    </linearGradient>
+    <linearGradient id="creamFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e1"/>
+      <stop offset="100%" stop-color="#dcc89e"/>
     </linearGradient>
   </defs>
 
-  <!-- Outer brass ring -->
-  <circle cx="100" cy="100" r="94" fill="url(#brassGrad)"/>
-  <circle cx="100" cy="100" r="85" fill="url(#dialGrad)" stroke="#e3bc65" stroke-width="2"/>
-  <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(227,188,101,0.35)" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <!-- Outer brass bezel -->
+  <circle cx="120" cy="120" r="114" fill="url(#brassRing)"/>
+  <circle cx="120" cy="120" r="106" fill="#061626"/>
+  <circle cx="120" cy="120" r="101" fill="url(#dialGrad)" stroke="#e9c46a" stroke-width="1.5"/>
 
-  <!-- Diagonal points -->
-  <polygon points="100,100 142,58 110,100 100,90" fill="#9f7529"/>
-  <polygon points="100,100 142,58 100,90" fill="#d9b05a"/>
-  <polygon points="100,100 142,142 100,110" fill="#9f7529"/>
-  <polygon points="100,100 142,142 110,100" fill="#d9b05a"/>
-  <polygon points="100,100 58,142 90,100" fill="#9f7529"/>
-  <polygon points="100,100 58,142 100,110" fill="#d9b05a"/>
-  <polygon points="100,100 58,58 100,90" fill="#9f7529"/>
-  <polygon points="100,100 58,58 90,100" fill="#d9b05a"/>
+  <!-- Inner parchment compass ring -->
+  <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(248,241,225,0.22)" stroke-width="1"/>
+  <circle cx="120" cy="120" r="76" fill="none" stroke="rgba(233,196,106,0.45)" stroke-width="1" stroke-dasharray="3 5"/>
 
-  <!-- Cardinal points -->
+  <!-- Cardinal degree ticks -->
+  <g stroke="#e9c46a" stroke-width="1.5" opacity="0.75">
+    <line x1="120" y1="20" x2="120" y2="30"/>
+    <line x1="120" y1="210" x2="120" y2="220"/>
+    <line x1="20" y1="120" x2="30" y2="120"/>
+    <line x1="210" y1="120" x2="220" y2="120"/>
+    <line x1="49" y1="49" x2="56" y2="56"/>
+    <line x1="191" y1="49" x2="184" y2="56"/>
+    <line x1="49" y1="191" x2="56" y2="184"/>
+    <line x1="191" y1="191" x2="184" y2="184"/>
+  </g>
+
+  <!-- Secondary ordinal ticks -->
+  <g stroke="#38b8c4" stroke-width="1" opacity="0.6">
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(22.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(67.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(112.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(157.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(202.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(247.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(292.5 120 120)"/>
+    <line x1="120" y1="22" x2="120" y2="28" transform="rotate(337.5 120 120)"/>
+  </g>
+
+  <!-- Ordinal star points -->
+  <polygon points="120,120 172,68 131,120 120,109" fill="#8e6520"/>
+  <polygon points="120,120 172,68 120,109" fill="#e9c46a"/>
+  <polygon points="120,120 172,172 120,131" fill="#8e6520"/>
+  <polygon points="120,120 172,172 131,120" fill="#e9c46a"/>
+  <polygon points="120,120 68,172 109,120" fill="#8e6520"/>
+  <polygon points="120,120 68,172 120,131" fill="#e9c46a"/>
+  <polygon points="120,120 68,68 120,109" fill="#8e6520"/>
+  <polygon points="120,120 68,68 109,120" fill="#e9c46a"/>
+
+  <!-- Cardinal star points -->
   <!-- North -->
-  <polygon points="100,26 112,100 100,100" fill="#f7eed6"/>
-  <polygon points="100,26 88,100 100,100" fill="#c89a3e"/>
+  <polygon points="120,34 134,120 120,120" fill="url(#creamFace)"/>
+  <polygon points="120,34 106,120 120,120" fill="#c99a3b"/>
   <!-- South -->
-  <polygon points="100,174 88,100 100,100" fill="#f7eed6"/>
-  <polygon points="100,174 112,100 100,100" fill="#c89a3e"/>
+  <polygon points="120,206 106,120 120,120" fill="url(#creamFace)"/>
+  <polygon points="120,206 134,120 120,120" fill="#c99a3b"/>
   <!-- East -->
-  <polygon points="174,100 100,112 100,100" fill="#f7eed6"/>
-  <polygon points="174,100 100,88 100,100" fill="#c89a3e"/>
+  <polygon points="206,120 120,134 120,120" fill="url(#creamFace)"/>
+  <polygon points="206,120 120,106 120,120" fill="#c99a3b"/>
   <!-- West -->
-  <polygon points="26,100 100,88 100,100" fill="#f7eed6"/>
-  <polygon points="26,100 100,112 100,100" fill="#c89a3e"/>
+  <polygon points="34,120 120,106 120,120" fill="url(#creamFace)"/>
+  <polygon points="34,120 120,134 120,120" fill="#c99a3b"/>
 
-  <!-- Center pin -->
-  <circle cx="100" cy="100" r="10" fill="url(#brassGrad)" stroke="#071928" stroke-width="2"/>
-  <circle cx="100" cy="100" r="4" fill="#071928"/>
+  <!-- Center brass jewel -->
+  <circle cx="120" cy="120" r="12" fill="url(#brassRing)" stroke="#061626" stroke-width="2"/>
+  <circle cx="120" cy="120" r="5" fill="#1a8a9c" stroke="#f8f1e1" stroke-width="1"/>
 
   <!-- Cardinal letters -->
-  <text x="100" y="21" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">N</text>
-  <text x="100" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">S</text>
-  <text x="184" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">E</text>
-  <text x="16" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">W</text>
+  <text x="120" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f8f1e1">N</text>
+  <text x="120" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f8f1e1">S</text>
+  <text x="219" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f8f1e1">E</text>
+  <text x="21" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f8f1e1">W</text>
 </svg>

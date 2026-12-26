@@ -1,27 +1,46 @@
 /* ==========================================================================
    COMPASS ABACUS — Nautical Adventure Theme Tokens
+   Core Palette: Navy Blue, Ocean Teal, Antique Gold, Parchment Cream
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --navy-950: #071928;
-  --navy-900: #0c263b;
-  --navy-800: #133854;
-  --ocean-600: #1b6b8a;
-  --ocean-400: #3ba3c3;
-  --foam-100: #e8f5f8;
+  /* Navy Blue */
+  --navy-950: #061626;
+  --navy-900: #0a2239;
+  --navy-800: #103252;
+  --navy-700: #16446b;
 
-  --brass-600: #9f7529;
-  --brass-500: #c89a3e;
-  --brass-400: #e3bc65;
+  /* Ocean Teal */
+  --teal-700: #0b4652;
+  --teal-600: #0f5e6e;
+  --teal-500: #1a8a9c;
+  --teal-400: #38b8c4;
+  --teal-100: #dcf4f6;
 
-  --parchment-100: #f7eed6;
-  --parchment-200: #eadbb3;
-  --ink-900: #1e242b;
-  --text-light: #f2f7fa;
-  --text-muted: #a9c4d4;
+  /* Antique Gold & Brass */
+  --gold-700: #6c4c18;
+  --gold-600: #8e6520;
+  --gold-500: #c99a3b;
+  --gold-400: #e9c46a;
+  --gold-200: #f6df98;
 
-  --status-ok: #46c29d;
+  /* Parchment Cream */
+  --cream-50: #fdfaf2;
+  --cream-100: #f8f1e1;
+  --cream-200: #efe2c4;
+  --cream-300: #dcc89e;
+
+  /* Wood / Accent */
+  --mahogany-900: #2e1b0b;
+  --mahogany-700: #55351a;
+  --mahogany-600: #6b4423;
+  --crimson-pin: #9e2a2b;
+
+  /* Text */
+  --ink-900: #16202a;
+  --text-light: #f8f1e1;
+  --text-muted: #b5ced8;
+  --status-ok: #4dd0a7;
 
   /* Typography */
   --font-display: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
@@ -31,6 +50,8 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-card: 0 18px 40px rgba(3, 12, 20, 0.45);
+  --shadow-card: 0 20px 48px rgba(2, 10, 18, 0.52);
+  --shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.35);
   --transition-fast: 180ms ease;
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }

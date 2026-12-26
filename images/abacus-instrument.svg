@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120" role="img" aria-label="Nautical Brass Abacus">
+  <defs>
+    <linearGradient id="woodFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b4423"/>
+      <stop offset="50%" stop-color="#4a2e16"/>
+      <stop offset="100%" stop-color="#2e1b0b"/>
+    </linearGradient>
+    <linearGradient id="goldBead" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6df98"/>
+      <stop offset="55%" stop-color="#c99a3b"/>
+      <stop offset="100%" stop-color="#8e6520"/>
+    </linearGradient>
+    <linearGradient id="tealBead" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5cd0d9"/>
+      <stop offset="55%" stop-color="#1a8a9c"/>
+      <stop offset="100%" stop-color="#0b4652"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame -->
+  <rect x="10" y="12" width="160" height="96" rx="10" fill="url(#woodFrame)" stroke="#c99a3b" stroke-width="3"/>
+  <rect x="20" y="22" width="140" height="76" rx="4" fill="#061626"/>
+
+  <!-- Rods -->
+  <g stroke="#d4af57" stroke-width="2.2">
+    <line x1="42" y1="22" x2="42" y2="98"/>
+    <line x1="74" y1="22" x2="74" y2="98"/>
+    <line x1="106" y1="22" x2="106" y2="98"/>
+    <line x1="138" y1="22" x2="138" y2="98"/>
+  </g>
+
+  <!-- Divider beam -->
+  <rect x="18" y="46" width="144" height="6" fill="url(#goldBead)"/>
+
+  <!-- Upper heaven beads -->
+  <ellipse cx="42" cy="30" rx="10" ry="6" fill="url(#goldBead)"/>
+  <ellipse cx="74" cy="38" rx="10" ry="6" fill="url(#goldBead)"/>
+  <ellipse cx="106" cy="30" rx="10" ry="6" fill="url(#goldBead)"/>
+  <ellipse cx="138" cy="38" rx="10" ry="6" fill="url(#goldBead)"/>
+
+  <!-- Lower earth beads -->
+  <g fill="url(#tealBead)" stroke="#f6df98" stroke-width="0.6">
+    <ellipse cx="42" cy="60" rx="10" ry="5.5"/>
+    <ellipse cx="42" cy="72" rx="10" ry="5.5"/>
+    <ellipse cx="42" cy="90" rx="10" ry="5.5"/>
+
+    <ellipse cx="74" cy="60" rx="10" ry="5.5"/>
+    <ellipse cx="74" cy="78" rx="10" ry="5.5"/>
+    <ellipse cx="74" cy="90" rx="10" ry="5.5"/>
+
+    <ellipse cx="106" cy="66" rx="10" ry="5.5"/>
+    <ellipse cx="106" cy="78" rx="10" ry="5.5"/>
+    <ellipse cx="106" cy="90" rx="10" ry="5.5"/>
+
+    <ellipse cx="138" cy="60" rx="10" ry="5.5"/>
+    <ellipse cx="138" cy="72" rx="10" ry="5.5"/>
+    <ellipse cx="138" cy="84" rx="10" ry="5.5"/>
+  </g>
+</svg>

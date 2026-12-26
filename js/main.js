@@ -69,6 +69,9 @@
 
     ui.renderStats(elements.statsContainer, config);
     ui.renderLevels(elements.levelsGrid, config.levels);
+    if (namespace.instruments && typeof namespace.instruments.initAll === "function") {
+      namespace.instruments.initAll(config);
+    }
     bindEvents(elements, config, ui);
 
     state.initialized = true;

@@ -1,7 +1,7 @@
 /**
  * COMPASS ABACUS — Game Configuration & Static Data
  * Centralizes constants so future phases can extend levels,
- * challenges, and assets without modifying core bootstrap logic.
+ * challenges, chart waypoints, and assets cleanly.
  */
 (function (global) {
   "use strict";
@@ -10,7 +10,7 @@
     name: "COMPASS ABACUS",
     theme: "Nautical Adventure",
     phase: 1,
-    phaseLabel: "Phase 1 · Foundation",
+    phaseLabel: "Phase 1 · Nautical Theme",
     totalLevels: 5,
     challengesPerLevel: 2,
     totalChallenges: 10,
@@ -19,14 +19,27 @@
       imagesDir: "images/",
       audioDir: "audio/",
       assetsDir: "assets/",
-      compassEmblem: "images/compass-rose.svg"
+      compassEmblem: "images/compass-rose.svg",
+      oceanMap: "images/ocean-map.svg",
+      navigationChart: "images/navigation-chart.svg",
+      abacusEmblem: "images/abacus-instrument.svg"
     },
+    bearings: [
+      { label: "N", degrees: 0 },
+      { label: "NE", degrees: 45 },
+      { label: "E", degrees: 90 },
+      { label: "SE", degrees: 135 },
+      { label: "S", degrees: 180 },
+      { label: "SW", degrees: 225 },
+      { label: "W", degrees: 270 },
+      { label: "NW", degrees: 315 }
+    ],
     levels: [
-      { id: 1, name: "Harbor Bearings", challenges: 2, status: "Planned" },
-      { id: 2, name: "Tradewind Reckoning", challenges: 2, status: "Planned" },
-      { id: 3, name: "Coral Drift", challenges: 2, status: "Planned" },
-      { id: 4, name: "Stormwatch Crossing", challenges: 2, status: "Planned" },
-      { id: 5, name: "Meridian Vault", challenges: 2, status: "Planned" }
+      { id: 1, name: "Harbor Bearings", challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 13.75, y: 69.5 },
+      { id: 2, name: "Tradewind Reckoning", challenges: 2, status: "Planned", bearing: 90, cardinal: "E", x: 32.5, y: 33.7 },
+      { id: 3, name: "Coral Drift", challenges: 2, status: "Planned", bearing: 135, cardinal: "SE", x: 54.0, y: 64.7 },
+      { id: 4, name: "Stormwatch Crossing", challenges: 2, status: "Planned", bearing: 45, cardinal: "NE", x: 71.25, y: 37.4 },
+      { id: 5, name: "Meridian Vault", challenges: 2, status: "Planned", bearing: 180, cardinal: "S", x: 87.25, y: 79.5 }
     ]
   });
 

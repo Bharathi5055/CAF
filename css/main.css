@@ -18,7 +18,10 @@ body {
 body {
   font-family: var(--font-body);
   color: var(--text-light);
-  background: radial-gradient(circle at 20% 15%, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(26, 138, 156, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(201, 154, 59, 0.1) 0%, transparent 38%),
+    linear-gradient(165deg, var(--navy-800) 0%, var(--navy-900) 48%, var(--navy-950) 100%);
   line-height: 1.6;
   display: flex;
   flex-direction: column;
@@ -28,16 +31,16 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(rgba(59, 163, 195, 0.12) 1px, transparent 1px),
-    linear-gradient(180deg, transparent 0%, rgba(7, 25, 40, 0.5) 100%);
-  background-size: 36px 36px, 100% 100%;
+  background-image: url("../images/ocean-map.svg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.78;
   z-index: -1;
 }
 
 /* Header */
 .site-header {
-  max-width: 1080px;
+  max-width: 1140px;
   width: 100%;
   margin: 0 auto;
   padding: 1.25rem 1.5rem;
@@ -45,7 +48,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid rgba(200, 154, 62, 0.3);
+  border-bottom: 1px solid rgba(233, 196, 106, 0.34);
 }
 
 .brand {
@@ -55,17 +58,18 @@ body {
 }
 
 .brand-emblem {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.08em;
-  color: var(--brass-400);
+  font-size: 1.55rem;
+  letter-spacing: 0.09em;
+  color: var(--gold-400);
 }
 
 .brand-subtitle {
@@ -76,21 +80,21 @@ body {
 
 .phase-badge {
   display: inline-block;
-  padding: 0.35rem 0.8rem;
+  padding: 0.38rem 0.85rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  background: rgba(200, 154, 62, 0.16);
-  color: var(--brass-400);
-  border: 1px solid rgba(227, 188, 101, 0.45);
+  letter-spacing: 0.05em;
+  background: rgba(201, 154, 59, 0.16);
+  color: var(--gold-200);
+  border: 1px solid rgba(233, 196, 106, 0.5);
   white-space: nowrap;
 }
 
-/* Main Content */
+/* Main Container */
 .container {
   flex: 1;
-  max-width: 1080px;
+  max-width: 1140px;
   width: 100%;
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
@@ -100,9 +104,11 @@ body {
 }
 
 .hero-card,
+.panel-card,
 .roadmap-card {
-  background: rgba(12, 38, 59, 0.88);
-  border: 1px solid rgba(200, 154, 62, 0.32);
+  background: rgba(10, 34, 57, 0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(233, 196, 106, 0.34);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   padding: 2rem;
@@ -110,53 +116,73 @@ body {
 
 .hero-card {
   display: grid;
-  grid-template-columns: minmax(180px, 240px) 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(220px, 270px) 1fr;
+  gap: 2.25rem;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(233, 196, 106, 0.06) 0%, transparent 45%, rgba(56, 184, 196, 0.06) 100%);
 }
 
 .hero-visual {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-}
-
-.compass-hero {
-  width: 100%;
-  max-width: 220px;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-  transition: transform 0.6s ease;
-}
-
-.compass-hero.spinning {
-  transform: rotate(360deg);
+  gap: 0.85rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.4rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ocean-400);
+  letter-spacing: 0.14em;
+  color: var(--teal-400);
 }
 
 .hero-content h2,
+.panel-card h2,
 .roadmap-card h2 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-display);
-  font-size: 1.85rem;
-  color: var(--parchment-100);
+  color: var(--cream-100);
 }
 
-.roadmap-card h2 {
-  font-size: 1.35rem;
-  margin-bottom: 1.1rem;
+.hero-content h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.section-heading h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.section-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 .lead {
-  margin: 0 0 1.25rem;
-  color: var(--foam-100);
+  margin: 0 0 1.35rem;
+  color: var(--teal-100);
   max-width: 62ch;
 }
 
@@ -169,8 +195,8 @@ body {
 }
 
 .stat-tile {
-  background: rgba(7, 25, 40, 0.65);
-  border: 1px solid rgba(59, 163, 195, 0.25);
+  background: rgba(6, 22, 38, 0.72);
+  border: 1px solid rgba(56, 184, 196, 0.28);
   border-radius: var(--radius-md);
   padding: 0.75rem 0.9rem;
 }
@@ -180,14 +206,14 @@ body {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--brass-400);
+  color: var(--gold-400);
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 /* Buttons */
@@ -199,9 +225,9 @@ body {
 
 .btn {
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.65rem 1.25rem;
+  padding: 0.62rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
@@ -209,7 +235,7 @@ body {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--brass-400);
+  outline: 2px solid var(--gold-400);
   outline-offset: 2px;
 }
 
@@ -218,47 +244,58 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--brass-500), var(--brass-600));
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
   color: var(--navy-950);
-  border-color: var(--brass-400);
+  border-color: var(--gold-200);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--brass-400), var(--brass-500));
+  background: linear-gradient(135deg, var(--gold-200), var(--gold-500));
 }
 
 .btn-secondary {
-  background: rgba(27, 107, 138, 0.25);
-  color: var(--foam-100);
-  border-color: rgba(59, 163, 195, 0.5);
+  background: rgba(15, 94, 110, 0.32);
+  color: var(--cream-100);
+  border-color: rgba(56, 184, 196, 0.5);
 }
 
 .btn-secondary:hover {
-  background: rgba(27, 107, 138, 0.42);
+  background: rgba(26, 138, 156, 0.45);
+}
+
+.btn-small {
+  font-size: 0.8rem;
+  padding: 0.42rem 0.85rem;
 }
 
 .system-message {
   min-height: 1.4em;
   margin: 0.85rem 0 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--status-ok);
 }
 
 /* Levels Grid */
 .levels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 0.9rem;
 }
 
 .level-card {
-  background: rgba(7, 25, 40, 0.65);
-  border: 1px solid rgba(200, 154, 62, 0.22);
+  background: rgba(6, 22, 38, 0.72);
+  border: 1px solid rgba(233, 196, 106, 0.25);
   border-radius: var(--radius-md);
   padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.level-card:hover {
+  border-color: var(--gold-400);
+  transform: translateY(-2px);
 }
 
 .level-number {
@@ -266,14 +303,14 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ocean-400);
+  color: var(--teal-400);
 }
 
 .level-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.05rem;
-  color: var(--parchment-100);
+  color: var(--cream-100);
 }
 
 .level-meta {
@@ -284,17 +321,17 @@ body {
 
 /* Footer */
 .site-footer {
-  max-width: 1080px;
+  max-width: 1140px;
   width: 100%;
   margin: 0 auto;
   padding: 1.25rem 1.5rem 2rem;
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);
-  border-top: 1px solid rgba(59, 163, 195, 0.18);
+  border-top: 1px solid rgba(56, 184, 196, 0.2);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .site-header {
     flex-direction: column;
     align-items: flex-start;

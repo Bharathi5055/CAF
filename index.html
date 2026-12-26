@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="images/compass-rose.svg">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/instruments.css">
 </head>
 <body>
   <div class="ocean-backdrop" aria-hidden="true"></div>
@@ -23,17 +24,34 @@
   </header>
 
   <main class="container">
+    <!-- Hero with Live Rotating Compass Needle -->
     <section class="hero-card" aria-labelledby="welcome-heading">
       <div class="hero-visual">
-        <img src="images/compass-rose.svg" alt="Nautical Compass Rose" class="compass-hero">
+        <div class="compass-dial" aria-label="Interactive Nautical Compass">
+          <img src="images/compass-rose.svg" alt="Nautical Compass Rose" class="compass-hero">
+          <div class="compass-needle" id="compass-needle" aria-hidden="true">
+            <span class="needle-north"></span>
+            <span class="needle-south"></span>
+            <span class="needle-cap"></span>
+          </div>
+        </div>
+        <div class="compass-readout" aria-live="polite">
+          <span id="compass-heading">000°</span>
+          <span>&middot;</span>
+          <span id="compass-cardinal">N</span>
+        </div>
+        <div class="compass-controls" id="compass-controls" aria-label="Compass bearing controls">
+          <!-- Populated by js/instruments.js -->
+        </div>
       </div>
+
       <div class="hero-content">
-        <p class="eyebrow">Captain's Log · Ready to Set Sail</p>
+        <p class="eyebrow">Captain's Log &middot; Meridian Expedition</p>
         <h2 id="welcome-heading">Chart the Seas with Precision</h2>
         <p class="lead">
-          Master <strong>5 nautical levels</strong> and <strong>10 navigational challenges</strong>
-          by combining compass headings with abacus calculation. This foundation build establishes
-          the modular HTML, CSS, JavaScript, and asset architecture for future phases.
+          Navigate <strong>5 nautical levels</strong> and <strong>10 challenges</strong> across
+          vintage ocean maps, brass compasses, parchment navigation charts, and a working
+          shipboard abacus.
         </p>
 
         <div class="status-grid" id="project-stats" aria-label="Project overview">
@@ -51,8 +69,60 @@
       </div>
     </section>
 
+    <!-- Navigation Chart & Abacus Instruments Deck -->
+    <section class="instruments-grid" aria-label="Nautical Instruments">
+      <article class="panel-card" aria-labelledby="chart-heading">
+        <div class="section-heading">
+          <h2 id="chart-heading">Navigation Chart</h2>
+          <p class="section-caption">Select a waypoint to plot its bearing</p>
+        </div>
+        <div class="chart-frame" id="chart-frame">
+          <img src="images/navigation-chart.svg" alt="Parchment nautical navigation chart with five level waypoints" class="chart-image">
+          <!-- Waypoint pins injected by js/instruments.js -->
+        </div>
+        <div class="chart-info" id="chart-info" role="status" aria-live="polite">
+          <strong>Waypoint 1: Harbor Bearings</strong>
+          <span class="chart-info-meta">Bearing 045° NE &middot; 2 Challenges</span>
+        </div>
+      </article>
+
+      <article class="panel-card" aria-labelledby="abacus-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="abacus-heading">Shipboard Abacus</h2>
+            <p class="section-caption">Click beads to calculate your course</p>
+          </div>
+          <div class="abacus-header-meta">
+            <img src="images/abacus-instrument.svg" alt="Brass abacus emblem" class="abacus-emblem">
+          </div>
+        </div>
+
+        <div class="abacus-frame">
+          <div class="abacus-board" id="abacus-board" aria-label="Interactive four-rod nautical abacus">
+            <div class="abacus-beam" aria-hidden="true"></div>
+            <!-- 4 interactive rods injected by js/instruments.js -->
+          </div>
+          <div class="rod-labels" aria-hidden="true">
+            <span>Th</span>
+            <span>H</span>
+            <span>T</span>
+            <span>O</span>
+          </div>
+        </div>
+
+        <div class="abacus-footer">
+          <div class="abacus-readout" id="abacus-readout" aria-live="polite">0000</div>
+          <button type="button" class="btn btn-secondary btn-small" id="abacus-reset-btn">Reset Beads</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Voyage Levels Overview -->
     <section class="roadmap-card" aria-labelledby="roadmap-heading">
-      <h2 id="roadmap-heading">Voyage Overview</h2>
+      <div class="section-heading">
+        <h2 id="roadmap-heading">Voyage Overview</h2>
+        <p class="section-caption">5 Levels &middot; 10 Navigational Challenges</p>
+      </div>
       <div class="levels-grid" id="levels-grid">
         <!-- Populated dynamically by js/ui.js -->
       </div>
@@ -65,6 +135,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/instruments.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
