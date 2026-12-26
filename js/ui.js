@@ -70,10 +70,46 @@
     imageEl.classList.add("spinning");
   }
 
+  function renderLevelSelect(container, levels, completedIds, onSelectLevel) {
+    if (!container || !Array.isArray(levels)) {
+      return;
+    }
+    container.innerHTML = "";
+
+    levels.forEach((level) => {
+      const isDone = completedIds.has(level.id);
+      const card = createElement("article", isDone ? "level-select-card completed" : "level-select-card");
+
+      const top = createElement("div", "level-card-top");
+      top.appendChild(createElement("span", "level-number", `Level ${level.id}`));
+      top.appendChild(
+        createElement("span", isDone ? "level-status-pill done" : "level-status-pill", isDone ? "Completed" : "Ready")
+      );
+      card.appendChild(top);
+
+      card.appendChild(createElement("h3", "level-title", level.name));
+      card.appendChild(
+        createElement("p", "level-meta", `Bearing ${String(level.bearing).padStart(3, "0")}° ${level.cardinal} · ${level.challenges} Challenges`)
+      );
+
+      const playBtn = createElement("button", isDone ? "btn btn-secondary btn-small" : "btn btn-primary btn-small", isDone ? "Replay Level" : "Set Sail");
+      playBtn.type = "button";
+      playBtn.addEventListener("click", () => {
+        if (typeof onSelectLevel === "function") {
+          onSelectLevel(level);
+        }
+      });
+      card.appendChild(playBtn);
+
+      container.appendChild(card);
+    });
+  }
+
   global.CompassAbacus = global.CompassAbacus || {};
   global.CompassAbacus.ui = {
     renderStats,
     renderLevels,
+    renderLevelSelect,
     setMessage,
     pulseCompass
   };

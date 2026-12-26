@@ -6,7 +6,16 @@
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  animation: screenFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 150ms ease, transform 150ms ease;
+  animation: screenFadeIn 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen.screen-exiting {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
 }
 
 .screen[hidden] {
@@ -354,12 +363,174 @@ body.reduced-motion * {
   color: var(--navy-950);
 }
 
+/* ---------- Level Selection Cards ---------- */
+.level-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+.level-select-card {
+  background: rgba(6, 22, 38, 0.78);
+  border: 1.5px solid rgba(233, 196, 106, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.level-select-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-400);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
+}
+
+.level-select-card.completed {
+  border-color: var(--status-ok);
+}
+
+.level-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.level-status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(56, 184, 196, 0.18);
+  color: var(--teal-100);
+  border: 1px solid rgba(56, 184, 196, 0.4);
+}
+
+.level-status-pill.done {
+  background: rgba(77, 208, 167, 0.2);
+  color: var(--status-ok);
+  border-color: rgba(77, 208, 167, 0.5);
+}
+
+/* ---------- Gameplay HUD ---------- */
+.gameplay-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  background: rgba(6, 22, 38, 0.78);
+  border: 1px solid rgba(233, 196, 106, 0.34);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal-400);
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--gold-200);
+}
+
+.challenge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--cream-100);
+  color: var(--ink-900);
+  border: 2px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+
+.challenge-bar h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.challenge-bar p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--teal-700);
+}
+
+/* ---------- Pause & Victory Centered Panels ---------- */
+.modal-screen-card {
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 2.5rem 2rem;
+}
+
+.modal-screen-card .actions {
+  justify-content: center;
+}
+
+.victory-crest {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+  animation: slowOrbit 18s linear infinite;
+}
+
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.victory-stat {
+  background: rgba(6, 22, 38, 0.76);
+  border: 1px solid rgba(233, 196, 106, 0.34);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.6rem;
+}
+
+.victory-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-400);
+}
+
+.victory-stat span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 @media (max-width: 560px) {
   .home-hero {
     padding: 2rem 1.25rem;
   }
 
-  .home-menu-row {
+  .home-menu-row,
+  .victory-stats {
     grid-template-columns: 1fr;
   }
 }

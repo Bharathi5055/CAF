@@ -81,6 +81,12 @@
       setTimeout(() => playTone(495, 660, 0.22, "triangle", 0.09), 90);
     }
 
+    function playVictory() {
+      playTone(392, 523, 0.16, "triangle", 0.1);
+      setTimeout(() => playTone(523, 659, 0.18, "triangle", 0.1), 110);
+      setTimeout(() => playTone(659, 784, 0.3, "triangle", 0.11), 230);
+    }
+
     return {
       isEnabled,
       setEnabled,
@@ -88,7 +94,8 @@
       playClick,
       playCompassTick,
       playBead,
-      playSail
+      playSail,
+      playVictory
     };
   })();
 
