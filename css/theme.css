@@ -1,0 +1,36 @@
+/* ==========================================================================
+   COMPASS ABACUS — Nautical Adventure Theme Tokens
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --navy-950: #071928;
+  --navy-900: #0c263b;
+  --navy-800: #133854;
+  --ocean-600: #1b6b8a;
+  --ocean-400: #3ba3c3;
+  --foam-100: #e8f5f8;
+
+  --brass-600: #9f7529;
+  --brass-500: #c89a3e;
+  --brass-400: #e3bc65;
+
+  --parchment-100: #f7eed6;
+  --parchment-200: #eadbb3;
+  --ink-900: #1e242b;
+  --text-light: #f2f7fa;
+  --text-muted: #a9c4d4;
+
+  --status-ok: #46c29d;
+
+  /* Typography */
+  --font-display: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Effects */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 18px 40px rgba(3, 12, 20, 0.45);
+  --transition-fast: 180ms ease;
+}

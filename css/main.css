@@ -1,0 +1,316 @@
+/* ==========================================================================
+   COMPASS ABACUS — Main Layout & Component Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-light);
+  background: radial-gradient(circle at 20% 15%, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+.ocean-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(59, 163, 195, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, transparent 0%, rgba(7, 25, 40, 0.5) 100%);
+  background-size: 36px 36px, 100% 100%;
+  z-index: -1;
+}
+
+/* Header */
+.site-header {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(200, 154, 62, 0.3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-emblem {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--brass-400);
+}
+
+.brand-subtitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.phase-badge {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(200, 154, 62, 0.16);
+  color: var(--brass-400);
+  border: 1px solid rgba(227, 188, 101, 0.45);
+  white-space: nowrap;
+}
+
+/* Main Content */
+.container {
+  flex: 1;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hero-card,
+.roadmap-card {
+  background: rgba(12, 38, 59, 0.88);
+  border: 1px solid rgba(200, 154, 62, 0.32);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2rem;
+}
+
+.hero-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.compass-hero {
+  width: 100%;
+  max-width: 220px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  transition: transform 0.6s ease;
+}
+
+.compass-hero.spinning {
+  transform: rotate(360deg);
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ocean-400);
+}
+
+.hero-content h2,
+.roadmap-card h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--parchment-100);
+}
+
+.roadmap-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  color: var(--foam-100);
+  max-width: 62ch;
+}
+
+/* Stats Grid */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.stat-tile {
+  background: rgba(7, 25, 40, 0.65);
+  border: 1px solid rgba(59, 163, 195, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brass-400);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brass-400);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--brass-500), var(--brass-600));
+  color: var(--navy-950);
+  border-color: var(--brass-400);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--brass-400), var(--brass-500));
+}
+
+.btn-secondary {
+  background: rgba(27, 107, 138, 0.25);
+  color: var(--foam-100);
+  border-color: rgba(59, 163, 195, 0.5);
+}
+
+.btn-secondary:hover {
+  background: rgba(27, 107, 138, 0.42);
+}
+
+.system-message {
+  min-height: 1.4em;
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
+  color: var(--status-ok);
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+}
+
+.level-card {
+  background: rgba(7, 25, 40, 0.65);
+  border: 1px solid rgba(200, 154, 62, 0.22);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.level-number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ocean-400);
+}
+
+.level-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--parchment-100);
+}
+
+.level-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(59, 163, 195, 0.18);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}

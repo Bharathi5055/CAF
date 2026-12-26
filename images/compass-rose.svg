@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Compass Rose">
+  <defs>
+    <radialGradient id="dialGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1b4b6b"/>
+      <stop offset="80%" stop-color="#0c263b"/>
+      <stop offset="100%" stop-color="#071928"/>
+    </radialGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d283"/>
+      <stop offset="50%" stop-color="#c89a3e"/>
+      <stop offset="100%" stop-color="#8c6320"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer brass ring -->
+  <circle cx="100" cy="100" r="94" fill="url(#brassGrad)"/>
+  <circle cx="100" cy="100" r="85" fill="url(#dialGrad)" stroke="#e3bc65" stroke-width="2"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(227,188,101,0.35)" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+  <!-- Diagonal points -->
+  <polygon points="100,100 142,58 110,100 100,90" fill="#9f7529"/>
+  <polygon points="100,100 142,58 100,90" fill="#d9b05a"/>
+  <polygon points="100,100 142,142 100,110" fill="#9f7529"/>
+  <polygon points="100,100 142,142 110,100" fill="#d9b05a"/>
+  <polygon points="100,100 58,142 90,100" fill="#9f7529"/>
+  <polygon points="100,100 58,142 100,110" fill="#d9b05a"/>
+  <polygon points="100,100 58,58 100,90" fill="#9f7529"/>
+  <polygon points="100,100 58,58 90,100" fill="#d9b05a"/>
+
+  <!-- Cardinal points -->
+  <!-- North -->
+  <polygon points="100,26 112,100 100,100" fill="#f7eed6"/>
+  <polygon points="100,26 88,100 100,100" fill="#c89a3e"/>
+  <!-- South -->
+  <polygon points="100,174 88,100 100,100" fill="#f7eed6"/>
+  <polygon points="100,174 112,100 100,100" fill="#c89a3e"/>
+  <!-- East -->
+  <polygon points="174,100 100,112 100,100" fill="#f7eed6"/>
+  <polygon points="174,100 100,88 100,100" fill="#c89a3e"/>
+  <!-- West -->
+  <polygon points="26,100 100,88 100,100" fill="#f7eed6"/>
+  <polygon points="26,100 100,112 100,100" fill="#c89a3e"/>
+
+  <!-- Center pin -->
+  <circle cx="100" cy="100" r="10" fill="url(#brassGrad)" stroke="#071928" stroke-width="2"/>
+  <circle cx="100" cy="100" r="4" fill="#071928"/>
+
+  <!-- Cardinal letters -->
+  <text x="100" y="21" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">N</text>
+  <text x="100" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">S</text>
+  <text x="184" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">E</text>
+  <text x="16" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#071928">W</text>
+</svg>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMPASS ABACUS — Nautical Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="images/compass-rose.svg">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="ocean-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/compass-rose.svg" alt="Compass Abacus Emblem" class="brand-emblem">
+      <div>
+        <h1 class="brand-title">COMPASS ABACUS</h1>
+        <p class="brand-subtitle">A Nautical Adventure of Bearings &amp; Calculation</p>
+      </div>
+    </div>
+    <span class="phase-badge" id="phase-badge">Phase 1 · Foundation</span>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-labelledby="welcome-heading">
+      <div class="hero-visual">
+        <img src="images/compass-rose.svg" alt="Nautical Compass Rose" class="compass-hero">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Captain's Log · Ready to Set Sail</p>
+        <h2 id="welcome-heading">Chart the Seas with Precision</h2>
+        <p class="lead">
+          Master <strong>5 nautical levels</strong> and <strong>10 navigational challenges</strong>
+          by combining compass headings with abacus calculation. This foundation build establishes
+          the modular HTML, CSS, JavaScript, and asset architecture for future phases.
+        </p>
+
+        <div class="status-grid" id="project-stats" aria-label="Project overview">
+          <!-- Populated dynamically by js/ui.js -->
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="start-btn">Check Systems</button>
+          <button type="button" class="btn btn-secondary" id="toggle-audio-btn" aria-pressed="false">
+            Audio: Muted
+          </button>
+        </div>
+
+        <p class="system-message" id="system-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="roadmap-card" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">Voyage Overview</h2>
+      <div class="levels-grid" id="levels-grid">
+        <!-- Populated dynamically by js/ui.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year"></span> COMPASS ABACUS &middot; Nautical Adventure Edition</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
