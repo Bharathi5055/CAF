@@ -218,7 +218,7 @@
           <div class="section-heading">
             <div>
               <h2 id="abacus-heading">Shipboard Abacus</h2>
-              <p class="section-caption">Click beads to calculate your course</p>
+              <p class="section-caption">5 horizontal brass rods &middot; Gold = 5, Teal = 1</p>
             </div>
             <div class="abacus-header-meta">
               <img src="images/abacus-instrument.svg" alt="Brass abacus emblem" class="abacus-emblem">
@@ -226,20 +226,25 @@
           </div>
 
           <div class="abacus-frame">
-            <div class="abacus-board" id="abacus-board" aria-label="Interactive four-rod nautical abacus">
-              <div class="abacus-beam" aria-hidden="true"></div>
+            <div class="abacus-col-headers" aria-hidden="true">
+              <span>Place</span>
+              <span>Horizontal Brass Rods</span>
+              <span>Digit</span>
             </div>
-            <div class="rod-labels" aria-hidden="true">
-              <span>Th</span>
-              <span>H</span>
-              <span>T</span>
-              <span>O</span>
+            <div class="abacus-board" id="abacus-board" aria-label="Interactive five-rod horizontal nautical abacus">
+              <!-- 5 horizontal interactive rods injected by js/instruments.js -->
             </div>
           </div>
 
           <div class="abacus-footer">
-            <div class="abacus-readout" id="abacus-readout" aria-live="polite">0000</div>
-            <button type="button" class="btn btn-secondary btn-small" id="abacus-reset-btn">Reset Beads</button>
+            <div class="abacus-readout-group">
+              <div class="abacus-readout" id="abacus-readout" aria-live="polite">00000</div>
+              <span class="abacus-breakdown" id="abacus-breakdown">0 ten-thousands &middot; 0 ones</span>
+            </div>
+            <div class="abacus-actions">
+              <button type="button" class="btn btn-secondary btn-small" id="abacus-random-btn">Random Value</button>
+              <button type="button" class="btn btn-secondary btn-small" id="abacus-reset-btn">Reset Beads</button>
+            </div>
           </div>
         </article>
       </div>

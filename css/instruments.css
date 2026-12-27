@@ -174,7 +174,7 @@
   color: var(--teal-600);
 }
 
-/* ---------- Brass & Mahogany Interactive Abacus ---------- */
+/* ---------- Brass & Mahogany Horizontal-Rod Nautical Abacus ---------- */
 .abacus-header-meta {
   display: flex;
   align-items: center;
@@ -182,133 +182,246 @@
 }
 
 .abacus-emblem {
-  width: 54px;
+  width: 56px;
   height: auto;
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
 }
 
 .abacus-frame {
   position: relative;
-  background: linear-gradient(180deg, var(--mahogany-600) 0%, var(--mahogany-700) 45%, var(--mahogany-900) 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 18%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(135deg, var(--mahogany-600) 0%, var(--mahogany-700) 52%, var(--mahogany-900) 100%);
   border: 4px solid var(--gold-500);
   border-radius: var(--radius-md);
-  padding: 0.85rem;
+  padding: 1rem 1.05rem;
   box-shadow:
-    inset 0 2px 6px rgba(255, 255, 255, 0.14),
-    0 14px 28px rgba(0, 0, 0, 0.48);
+    inset 0 2px 6px rgba(246, 223, 152, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.5),
+    0 16px 32px rgba(0, 0, 0, 0.52);
+}
+
+/* Decorative corner brass rivets */
+.abacus-frame::before,
+.abacus-frame::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--gold-200), var(--gold-700));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.abacus-frame::before { left: 7px; }
+.abacus-frame::after { right: 7px; }
+
+.abacus-col-headers {
+  display: grid;
+  grid-template-columns: 58px 1fr 78px;
+  gap: 0.6rem;
+  padding: 0 0.25rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-200);
+}
+
+.abacus-col-headers span:last-child {
+  text-align: center;
 }
 
 .abacus-board {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
-  background: linear-gradient(180deg, var(--navy-950) 0%, #092033 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(26, 138, 156, 0.16), transparent 65%),
+    linear-gradient(180deg, #051220 0%, #092033 50%, #051220 100%);
+  border: 1.5px solid rgba(233, 196, 106, 0.38);
   border-radius: 8px;
-  padding: 0.75rem 0.6rem;
+  padding: 0.7rem 0.65rem;
   box-shadow: var(--shadow-inset);
 }
 
-.abacus-beam {
+.abacus-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 78px;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Left place-value brass plaque */
+.rod-place-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.2rem;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(233, 196, 106, 0.2), rgba(142, 101, 32, 0.16));
+  border: 1px solid rgba(233, 196, 106, 0.42);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-200);
+  line-height: 1.1;
+}
+
+.rod-place-sub {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-100);
+  opacity: 0.82;
+}
+
+/* Horizontal brass rod track */
+.rod-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28% 8px 1fr;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px;
+}
+
+.rod-track::before {
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
-  top: 31%;
-  height: 10px;
-  background: linear-gradient(180deg, var(--gold-200) 0%, var(--gold-500) 55%, var(--gold-700) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.abacus-rod {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 210px;
-}
-
-.abacus-rod::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(90deg, var(--gold-700), var(--gold-400), var(--gold-700));
-  border-radius: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-200) 0%, var(--gold-500) 50%, var(--gold-700) 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
   z-index: 1;
 }
 
-.rod-upper {
+.rod-zone-heaven {
   position: relative;
-  width: 100%;
-  height: 31%;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 4px;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 2;
+  padding-right: 4px;
+}
+
+.rod-divider {
+  width: 8px;
+  height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-700), var(--gold-200), var(--gold-600));
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
   z-index: 3;
 }
 
-.rod-lower {
+.rod-zone-earth {
   position: relative;
-  width: 100%;
-  height: 69%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
-  padding: 16px 0 4px;
-  z-index: 3;
+  z-index: 2;
+  padding-left: 6px;
 }
 
+/* Movable nautical beads */
 .abacus-bead {
-  width: 82%;
-  max-width: 58px;
-  height: 24px;
-  border-radius: 999px / 80%;
-  border: 1px solid rgba(246, 223, 152, 0.65);
+  width: 28px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 48% 48% 48% 48% / 50% 50% 50% 50%;
+  border: 1.5px solid rgba(246, 223, 152, 0.72);
   cursor: pointer;
-  transition: transform var(--transition-smooth), filter var(--transition-fast);
+  transition: transform var(--transition-smooth), filter var(--transition-fast), box-shadow var(--transition-fast);
   box-shadow:
-    inset 0 3px 6px rgba(255, 255, 255, 0.35),
-    0 3px 6px rgba(0, 0, 0, 0.5);
+    inset 0 4px 7px rgba(255, 255, 255, 0.38),
+    inset 0 -4px 7px rgba(0, 0, 0, 0.35),
+    0 3px 6px rgba(0, 0, 0, 0.55);
 }
 
 .abacus-bead:hover {
-  filter: brightness(1.14);
+  filter: brightness(1.16);
+}
+
+.abacus-bead:focus-visible {
+  outline: 2px solid var(--cream-50);
+  outline-offset: 2px;
 }
 
 .bead-heaven {
-  background: linear-gradient(180deg, var(--gold-200) 0%, var(--gold-500) 58%, var(--gold-700) 100%);
+  background: radial-gradient(circle at 35% 30%, var(--gold-200) 0%, var(--gold-500) 58%, var(--gold-700) 100%);
 }
 
 .bead-heaven.active {
-  transform: translateY(26px);
+  transform: translateX(26px);
+  box-shadow:
+    inset 0 4px 7px rgba(255, 255, 255, 0.45),
+    0 0 10px rgba(233, 196, 106, 0.65);
 }
 
 .bead-earth {
-  background: linear-gradient(180deg, var(--teal-400) 0%, var(--teal-500) 58%, var(--teal-700) 100%);
+  background: radial-gradient(circle at 35% 30%, #7ee3eb 0%, var(--teal-500) 56%, var(--teal-700) 100%);
 }
 
 .bead-earth.active {
-  transform: translateY(-20px);
+  transform: translateX(-28px);
+  box-shadow:
+    inset 0 4px 7px rgba(255, 255, 255, 0.45),
+    0 0 10px rgba(56, 184, 196, 0.6);
 }
 
-.rod-labels {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
-  margin-top: 0.55rem;
+/* Right numeric indicator & micro-steppers */
+.rod-value-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.rod-step-btn {
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(233, 196, 106, 0.4);
+  background: rgba(15, 94, 110, 0.36);
+  color: var(--cream-100);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.rod-step-btn:hover {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.rod-digit {
+  min-width: 28px;
+  padding: 0.22rem 0.25rem;
   text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-200);
+  border-radius: 5px;
+  background: var(--cream-100);
+  color: var(--navy-950);
+  border: 1.5px solid var(--gold-500);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .abacus-footer {
@@ -320,19 +433,59 @@
   gap: 0.75rem;
 }
 
-.abacus-readout {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  letter-spacing: 0.12em;
-  color: var(--gold-200);
-  background: rgba(6, 22, 38, 0.8);
-  border: 1px solid rgba(233, 196, 106, 0.45);
-  border-radius: var(--radius-sm);
-  padding: 0.3rem 0.9rem;
+.abacus-readout-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
 }
 
-@media (max-width: 960px) {
+.abacus-readout {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-200);
+  background: rgba(6, 22, 38, 0.88);
+  border: 1.5px solid rgba(233, 196, 106, 0.55);
+  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.95rem;
+  display: inline-block;
+}
+
+.abacus-breakdown {
+  font-size: 0.76rem;
+  color: var(--teal-100);
+  opacity: 0.9;
+}
+
+.abacus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (max-width: 1080px) {
   .instruments-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .abacus-col-headers,
+  .abacus-row {
+    grid-template-columns: 44px 1fr 68px;
+    gap: 0.35rem;
+  }
+
+  .abacus-bead {
+    width: 22px;
+    height: 26px;
+  }
+
+  .bead-heaven.active {
+    transform: translateX(16px);
+  }
+
+  .bead-earth.active {
+    transform: translateX(-16px);
   }
 }
